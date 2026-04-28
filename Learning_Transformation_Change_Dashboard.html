@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learning Transformation — change impacts by initiative and stakeholder. Sourced from Learning Transformation Change Impacts workbook.">
+  <title>Learning Transformation — Change Impact Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #151d2e;
+      --surface2: #1e2a3f;
+      --text: #e8edf5;
+      --muted: #94a3b8;
+      --accent: #00bceb;
+      --accent-dim: rgba(0, 188, 235, 0.12);
+      --ai: #a78bfa;
+      --ai-dim: rgba(167, 139, 250, 0.15);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --high: #f87171;
+      --font: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); font-size: 15px; line-height: 1.55; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    .wrap { max-width: 68rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    header.hero {
+      background: linear-gradient(145deg, #0d2137 0%, #0b1220 60%);
+      border-bottom: 1px solid var(--surface2);
+      padding: 1.75rem 1rem 1.5rem;
+    }
+    header.hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.35rem, 3.5vw, 1.75rem); letter-spacing: -0.02em; }
+    header.hero .sub { color: var(--muted); max-width: 48rem; margin: 0; font-size: 0.95rem; }
+    .exec-callout {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(0, 188, 235, 0.25);
+      font-size: 0.9rem;
+    }
+    .exec-callout strong { color: #7dd3fc; }
+    nav.jump {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+      margin: 1.5rem 0 0.5rem; padding: 0; list-style: none; font-size: 0.85rem;
+    }
+    nav.jump a { text-decoration: none; font-weight: 600; }
+    nav.jump a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 1.05rem; margin: 2rem 0 0.85rem; padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--surface2); color: #cbd5e1;
+    }
+    h3 { font-size: 0.95rem; color: #94a3b8; margin: 1.25rem 0 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .grid-portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface2);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+    .card.ai-spotlight {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--ai-dim), var(--surface));
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+    @media (max-width: 640px) { .card.ai-spotlight { grid-column: span 1; } }
+    .card h3 { margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
+    .card.ai-spotlight h3 { color: var(--ai); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+    .badge {
+      display: inline-block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 0.15rem 0.4rem; border-radius: 4px; margin-bottom: 0.35rem;
+    }
+    .badge-ai { background: rgba(167, 139, 250, 0.25); color: #ddd6fe; }
+    .badge-h { background: rgba(248, 113, 113, 0.2); color: #fecaca; }
+    .badge-m { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
+    .badge-l { background: rgba(52, 211, 153, 0.15); color: #a7f3d0; }
+    table.data {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 0.5rem 0 1rem;
+    }
+    table.data th, table.data td {
+      border: 1px solid var(--surface2); padding: 0.5rem 0.6rem; vertical-align: top;
+    }
+    table.data th { background: var(--surface2); text-align: left; color: #cbd5e1; font-weight: 600; }
+    table.data .deg { text-align: center; font-weight: 700; white-space: nowrap; }
+    .hl { color: #f1f5f9; }
+    .section-ai {
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 12px;
+      padding: 1rem 1.1rem 1.25rem;
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.08) 0%, var(--bg) 50%);
+      margin-top: 1.5rem;
+    }
+    .section-ai h2 { border-color: rgba(167, 139, 250, 0.35); margin-top: 0; }
+    .ai-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 800px) { .ai-subgrid { grid-template-columns: 1fr; } }
+    .mini {
+      background: var(--surface); border-radius: 8px; padding: 0.75rem 0.85rem; font-size: 0.82rem;
+      border: 1px solid var(--surface2);
+    }
+    .mini h4 { margin: 0 0 0.4rem; font-size: 0.78rem; color: var(--ai); text-transform: uppercase; letter-spacing: 0.05em; }
+    .mini ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .mini li { margin-bottom: 0.35rem; }
+    details.prog {
+      background: var(--surface); border: 1px solid var(--surface2); border-radius: 10px;
+      margin-bottom: 0.65rem; padding: 0 1rem;
+    }
+    details.prog summary {
+      cursor: pointer; font-weight: 700; padding: 0.85rem 0; list-style: none;
+    }
+    details.prog summary::-webkit-details-marker { display: none; }
+    details.prog summary::after { content: "▸"; float: right; color: var(--muted); }
+    details.prog[open] summary::after { content: "▾"; }
+    details.prog .inner { padding-bottom: 1rem; border-top: 1px solid var(--surface2); padding-top: 0.75rem; }
+    footer {
+      margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--surface2);
+      font-size: 0.75rem; color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      .card, table.data th, .section-ai, details.prog { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Learning Transformation — Change Impact Dashboard</h1>
+      <p class="sub">Single view of enterprise learning change: portfolio overview, degree of change by dimension, stakeholder snapshots, and risks—built from your change-impact workbook. <strong class="hl">AI Leader Coach</strong> is expanded for executive review.</p>
+      <div class="exec-callout">
+        <strong>North Star:</strong> Move from a fragmented, role-based learning environment to a <strong>skills-first, AI-augmented, practice-oriented</strong> culture where learning is operationalized—not optional.<br><br>
+        <strong>Operational shift:</strong> Learning is woven into workflows (Time to Grow), supported by AI (BetterUp), practiced in simulations (Mursion), and validated with data (Skills Studio / profiles).<br><br>
+        <strong>Implementation focus:</strong> <strong>Change saturation</strong> is the cross-program risk pattern—success depends on leaders modeling inquiry-based norms, protecting time for growth, and reinforcing safe practice.
+      </div>
+      <ul class="jump">
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#overall">Enterprise impacts</a></li>
+        <li><a href="#ai-coaching">AI Leader Coach</a></li>
+        <li><a href="#programs">Other programs</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section id="portfolio">
+      <h2>Portfolio at a glance</h2>
+      <div class="grid-portfolio">
+        <div class="card ai-spotlight">
+          <span class="badge badge-ai">Leader focus</span>
+          <h3>AI Leader Coach (BetterUp)</h3>
+          <p>Inquiry-first coaching, CircuIT → BetterUp journey, human vs AI coaching clarity, guardrails, Workday personalization, GP/LE signals (aggregate). Highest visibility for narrative, enablement, and ethics.</p>
+        </div>
+        <div class="card">
+          <h3>Time to Grow (TTG)</h3>
+          <p>Protected monthly learning time; Skills Studio &amp; Sales Elevate as consumption paths; embed TTG in GP/LE as a benefit.</p>
+        </div>
+        <div class="card">
+          <h3>Leading Edge</h3>
+          <p>Harvard partnership; digital library + cohorts; LE as common leadership language; policy items TBD (mandatory / promotion prerequisite).</p>
+        </div>
+        <div class="card">
+          <h3>Skills Profile</h3>
+          <p>Skills-first ownership; profile + AI recs; leader use of team insights in talent rituals.</p>
+        </div>
+        <div class="card">
+          <h3>Mursion</h3>
+          <p>Live simulation for high-stakes leadership conversations; practice → debrief → reinforcement; data/privacy governance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="overall">
+      <h2>Enterprise change — all initiatives (summary)</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-top:0;">Degree key: <span class="badge badge-h">H</span> High &nbsp; <span class="badge badge-m">M</span> Medium &nbsp; <span class="badge badge-l">L</span> Low</p>
+      <table class="data" aria-label="Learning transformation enterprise impacts">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>What’s changing (one line)</th>
+            <th class="deg">Degree</th>
+            <th>Sample success metrics</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Systems</td>
+            <td>Centralize on Skills Studio; BetterUp for AI coaching; Workday personalization; Mursion integration.</td>
+            <td class="deg"><span class="badge badge-h">H</span></td>
+            <td>Platform adoption; data sync; integration uptime; simulation access/identity.</td>
+            <td>Shift from fragmented legacy to unified AI-enabled ecosystem.</td>
+          </tr>
+          <tr>
+            <td>Tools</td>
+            <td>AI Leader Coach, Skills Studio, Sales Elevate, Mursion practice.</td>
+            <td class="deg"><span class="badge badge-m">M</span></td>
+            <td>Utilization, MAU, simulation completion.</td>
+            <td>Position as workflow amplifiers; reduce tool fatigue.</td>
+          </tr>
+          <tr>
+            <td>Processes</td>
+            <td>Inquiry-first coaching; TTG ritual; cohort leadership paths; simulation workflows (practice / reflect / reinforce).</td>
+            <td class="deg"><span class="badge badge-h">H</span></td>
+            <td>Assessment completion; ritual adherence; simulation participation.</td>
+            <td>Learning operationalized—not checkbox compliance.</td>
+          </tr>
+          <tr>
+            <td>Policies</td>
+            <td>AI guardrails; simulation data governance; possible LE prerequisites.</td>
+            <td class="deg"><span class="badge badge-m">M</span></td>
+            <td>Compliance audits; promotion readiness where applicable.</td>
+            <td>Policies evolving for upskilling + safe use of practice data.</td>
+          </tr>
+          <tr>
+            <td>Culture</td>
+            <td>Learning as a benefit; inquiry-based leadership; safe-to-fail practice.</td>
+            <td class="deg"><span class="badge badge-h">H</span></td>
+            <td>Sentiment, engagement, psychological safety.</td>
+            <td>Growth valued at scale; practice expected.</td>
+          </tr>
+          <tr>
+            <td>Critical behaviors</td>
+            <td>Protect TTG; maintain skills profiles; model AI fluency; participate in simulations + manager debriefs.</td>
+            <td class="deg"><span class="badge badge-h">H</span></td>
+            <td>Repeat use, CSAT, profile maintenance, simulation quality.</td>
+            <td>Leaders must model and debrief to reduce skepticism.</td>
+          </tr>
+          <tr>
+            <td>Mindset</td>
+            <td>Skills-first ownership; AI as capability amplifier; learning-by-practice vs content-only.</td>
+            <td class="deg"><span class="badge badge-h">H</span></td>
+            <td>Adoption sentiment; growth-mindset indicators.</td>
+            <td>Overcome “tool of the month” fatigue with sustained advocacy.</td>
+          </tr>
+          <tr>
+            <td>Data</td>
+            <td>Workday-driven personalization; simulation signals (where allowed).</td>
+            <td class="deg"><span class="badge badge-m">M</span></td>
+            <td>Personalization accuracy; aggregate capability growth; privacy compliance.</td>
+            <td>Balance personalization with transparency and retention rules.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ai-coaching" class="section-ai">
+      <h2>AI Leader Coach — executive deep dive</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Program detail from <em>AI Change Impacts Overview</em> + <em>AI Coach Change Snapshots</em>. Use this section for sponsor narrative, risk review, and sequencing with human coaching (LEAD/RSS) and CircuIT.</p>
+
+      <h3>Impact overview (8 categories)</h3>
+      <table class="data">
+        <thead>
+          <tr><th>Category</th><th>Degree</th><th>Executive read</th><th>Example metrics / proof</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Systems</td>
+            <td><span class="badge badge-m">M</span></td>
+            <td>BetterUp “Grow” + CircuIT front door + Workday; AI vs human coaching siloed; LEAD feature changes after 6 months.</td>
+            <td>Login frequency; sync accuracy; human coaching registrations.</td>
+          </tr>
+          <tr>
+            <td>Tools</td>
+            <td><span class="badge badge-m">M</span></td>
+            <td>AI Leader Coach features (role-play, values, gratitude, scenarios, assessments, Discover); handoff friction CircuIT → BetterUp.</td>
+            <td>Utilization; position as amplifier vs extra task.</td>
+          </tr>
+          <tr>
+            <td>Processes</td>
+            <td><span class="badge badge-h">H</span></td>
+            <td>Inquiry-first (not “answers”); optional Whole Person Assessment; escalations to ER/Crisis/PeePs/LCs; explicit “give me learning on X”.</td>
+            <td>Assessment completion; escalation volume.</td>
+          </tr>
+          <tr>
+            <td>Policies</td>
+            <td><span class="badge badge-l">L</span></td>
+            <td>Strict guardrails—no hiring/PM/ER topics; external confidential environment.</td>
+            <td>Compliance audits.</td>
+          </tr>
+          <tr>
+            <td>Culture</td>
+            <td><span class="badge badge-h">H</span></td>
+            <td>Coach-the-coach ripple; leaders build inquiry skills and cascade.</td>
+            <td>Sentiment; leadership feedback.</td>
+          </tr>
+          <tr>
+            <td>Critical behaviors</td>
+            <td><span class="badge badge-h">H</span></td>
+            <td>Reflection, role-play, 1:1 prep, ethical escalation, quality prompting, leader modeling.</td>
+            <td>Repeat engagement; CSAT.</td>
+          </tr>
+          <tr>
+            <td>Mindset</td>
+            <td><span class="badge badge-h">H</span></td>
+            <td>From job-replacement fear to capability amplifier; “no-judgment” rehearsal.</td>
+            <td>Qualitative surveys; adoption sentiment.</td>
+          </tr>
+          <tr>
+            <td>Data</td>
+            <td><span class="badge badge-m">M</span></td>
+            <td>Workday personalization; aggregate GP/LE capability signals from conversation topics + assessment.</td>
+            <td>Personalization engagement rate.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Leader implementation priorities (from workbook)</h3>
+      <ul style="color:var(--muted);font-size:0.88rem;">
+        <li><strong class="hl">Executive advocacy:</strong> AI Coach as a <strong>private sandbox</strong> for development—not an HR reporting channel.</li>
+        <li><strong class="hl">Works Council:</strong> disable Whole Person Assessment / 360 where required; tune Workday data use.</li>
+        <li><strong class="hl">Sales:</strong> differentiate from deal-cycle and other “coaches”; crisp use cases.</li>
+        <li><strong class="hl">Partners:</strong> PeePs &amp; Leader Consultants—when AI vs human support.</li>
+        <li><strong class="hl">Support path:</strong> distinct troubleshooting for BetterUp vs general CircuIT (link TBD in source doc).</li>
+      </ul>
+
+      <div class="ai-subgrid">
+        <div class="mini">
+          <h4>Team members</h4>
+          <ul>
+            <li>Route via CircuIT; know AI vs human coach vs ER/LC; optional Whole Person Assessment; strong prompts; use for reflection/rehearsal.</li>
+            <li><strong>Impacts (H/M):</strong> behaviors/processes/systems high-medium; readiness initially low across dimensions—plan enablement waves.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>People leaders</h4>
+          <ul>
+            <li>Model use; coach directs on when to use AI vs human channels; interpret assessment themes; reduce “meeting after the meeting.”</li>
+            <li>Similar impact pattern; heavy lift on <strong>systems/tools</strong> and <strong>policies/guardrails</strong>.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>Executives</h4>
+          <ul>
+            <li>Advocate appropriate use; clarity on coaching vs advising; align with human executive coaching; sponsor trust in confidentiality.</li>
+            <li>Barriers: perception, oversaturation, fragmented experience—mitigate with narrative + enablement for exec coaches.</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>Top risks &amp; mitigations (thematic)</h4>
+          <ul>
+            <li><strong>Fragmented journey:</strong> CircuIT → BetterUp reprompt; bridge messaging + AI + human coaching orchestration.</li>
+            <li><strong>Oversaturation:</strong> many AI tools; Sales has multiple coaches—clarify value prop.</li>
+            <li><strong>Perception:</strong> “HR coach,” “tool of the month,” ChatGPT substitute—executive storytelling + use cases.</li>
+            <li><strong>Coaching clarity:</strong> inquiry vs advice; when to escalate to humans.</li>
+            <li><strong>Assessment UX:</strong> length/progress—optional but tied to GP insight; iterate with vendor.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mini" style="margin-top:1rem;">
+        <h4>People support (PeePs, LCs, crisis/ER touchpoints)</h4>
+        <p style="margin:0;color:var(--muted);font-size:0.88rem;">Guide clients on <strong>when AI adds value vs when to use human channels</strong>; reinforce guardrails; help leaders and ICs sequence AI alongside LEAD/RSS human coaching. Address skepticism on value to exec teams; align on crisis paths vs reflective coaching use cases.</p>
+      </div>
+
+      <h3>Benefits to message (examples)</h3>
+      <p style="color:var(--muted);font-size:0.88rem;">24/7 access; amplify (not replace) human coaching; ICF + Cisco context; Workday-informed personalization; whole-life scope; GP/LE insights when assessment used.</p>
+    </section>
+
+    <section id="programs">
+      <h2>Other programs — structured deep dives</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-top:0;">Expand each block for overview + stakeholder snapshot themes from the workbook.</p>
+
+      <details class="prog">
+        <summary>Time to Grow (TTG)</summary>
+        <div class="inner">
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Overview:</strong> Shift beliefs on upskilling; 4 hours/month ritual; embed TTG into GP/LE; Skills Studio + Sales Elevate consumption; address calendar conflict norms.</p>
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Team snapshot:</strong> Low L/M impacts on behavior/mindset/culture; <strong>high</strong> on systems (Skills Studio). Barriers: bandwidth, APJ norms, SS maturity, saturation.</p>
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Leader snapshot:</strong> Model ritual; protect holds; grant flexibility for alternate blocks; contractor respect; manager dashboard caveats in WC countries.</p>
+        </div>
+      </details>
+
+      <details class="prog">
+        <summary>Leading Edge (Harvard)</summary>
+        <div class="inner">
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Overview:</strong> Consistent leadership curriculum; experiential cohorts; LE brings LEAD behaviors to life; policy paths TBD (mandatory / promotion).</p>
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Snapshots:</strong> ICs—library in SS; leaders—cohorts + policies; barriers include time, HR-skepticism, competing BU programs, SS usability.</p>
+        </div>
+      </details>
+
+      <details class="prog">
+        <summary>Skills Profile</summary>
+        <div class="inner">
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Overview:</strong> Skills-first mindset; maintain profile + pathways; leaders use team insights for decisions; embed skills into perf/hiring/succession.</p>
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Impacts:</strong> Many <strong>high</strong> cells for behaviors/data for ICs and leaders; readiness mostly medium; barriers include taxonomy fit, APJ norms, SS adoption, saturation.</p>
+        </div>
+      </details>
+
+      <details class="prog">
+        <summary>Mursion (live simulation)</summary>
+        <div class="inner">
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Overview:</strong> New leader offering—practice high-stakes conversations; workflow awareness → simulation → debrief → reinforcement; governance for data &amp; perceived evaluation risk.</p>
+          <p style="color:var(--muted);font-size:0.88rem;"><strong>Degree highlights:</strong> Processes &amp; critical behaviors <strong>high</strong>; systems/tools/mindset <strong>medium–high</strong>; mitigate “punitive” perception and integration risk with SS + RBAC + DPIA themes from workbook.</p>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      Source data: <strong>Learning Transformation Change Impacts.xlsx</strong> (tabs: Learning Transform Change Over; AI / TTG / Leading Edge / Skills Profile / Mursion overviews &amp; snapshots). Internal working view—refresh when the workbook changes. Generated for leader review; not a system of record for policy.
+    </footer>
+  </div>
+</body>
+</html>
